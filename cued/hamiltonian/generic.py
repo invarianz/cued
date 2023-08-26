@@ -1,13 +1,10 @@
 import numpy as np
 import sympy as sp
 import matplotlib.pyplot as plt
-from mpl_toolkits.mplot3d import Axes3D  # NOQA
+from mpl_toolkits.mplot3d import Axes3D
 
-from cued.utility import list_to_njit_functions, matrix_to_njit_functions
-from cued.utility import evaluate_njit_matrix
-plt.rcParams['figure.figsize'] = [12, 15]
-plt.rcParams['text.usetex'] = True
-
+from cued.utility.njit import list_to_njit_functions, matrix_to_njit_functions,\
+                              evaluate_njit_matrix
 
 class TwoBandHamiltonianSystem():
     so = sp.Matrix([[1, 0], [0, 1]])
