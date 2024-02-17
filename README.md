@@ -1,5 +1,4 @@
-# <img alt="CUED" src="/cued/branding/logo_inverted.png#gh-dark-mode-only" height="100">
-# <img alt="CUED" src="/cued/branding/logo.png#gh-light-mode-only" height="100">
+# <img alt="CUED" src="/cued/branding/logo.png" height="100">
 
 | master | devel |
 | ------ | ----- |
