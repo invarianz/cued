@@ -1,5 +1,5 @@
 <p>
-    <img alt="CUED" src="/cued/branding/logo.png" height="100">
+    <img alt="CUED" src="cued/branding/logo.png" height="100">
 </p>
 
 | master | devel |
