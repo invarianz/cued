@@ -1,4 +1,6 @@
-![CUED logo](cued/branding/logo.png){width=100}
+<p>
+    <img alt="CUED" src="/cued/branding/logo.png" height="100">
+</p>
 
 | master | devel |
 | ------ | ----- |
