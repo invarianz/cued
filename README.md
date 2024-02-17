@@ -1,4 +1,4 @@
-![CUED](cued/branding/logo_inverted.svg)
+![CUED](cued/branding/logo_inverted.png)
 
 | master | devel |
 | ------ | ----- |
