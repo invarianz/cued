@@ -1,4 +1,4 @@
-![CUED logo](cued/branding/logo.png)
+<img src="cued/branding/logo_inverted.png" alt="CUED logo" height="100">
 
 | master | devel |
 | ------ | ----- |
