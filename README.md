@@ -1,14 +1,12 @@
 ![CUED](cued/branding/logo_inverted.png)
 
-| master | devel |
-| ------ | ----- |
-| ![Test branch parameter](https://github.com/Invarianz/CUED/actions/workflows/regression.yml/badge.svg?=master) | ![Test branch parameter](https://github.com/Invarianz/CUED/actions/workflows/regression.yml/badge.svg?branch=devel) |
-| ![Test branch parameter](https://github.com/Invarianz/CUED/actions/workflows/published.yml/badge.svg?=master) | ![Test branch parameter](https://github.com/Invarianz/CUED/actions/workflows/published.yml/badge.svg?branch=devel) |
-
-
-
+[![builds.sr.ht status](https://builds.sr.ht/~invarianz/cued.svg)](https://builds.sr.ht/~invarianz/cued?)
 
 Package for computing the density matrix dynamics in solids exposed to ultrafast light pulses implementing the Semiconductor Bloch equations (SBE). Includes computation of  k-dependent bandstructures and dipole moments, computation of currents and emission intensity. 
+
+This was forked from [CUED](https://github.com/ccmt-regensburg/CUED). However, development goes into another direction.
+We go away from features but clean up, make it more pythonic, add typing etc.
+However, results stay compatible with the original and publication results through rigorous regression tests.
 
 <h3>How to cite and reference CUED</h3>
 When using the CUED software package, please cite the following publication:
@@ -20,15 +18,15 @@ J. Wilhelm, P. Grössing, A. Seith, J. Crewse, M. Nitsch, L. Weigl, C. Schmid, a
 
 To download the current version of the code, run
 
-    git clone https://github.com/Invarianz CUED
+    git clone https://git.sr.ht/~invarianz/cued cued
     
 Change to the directory of the code:
 
-    cd CUED
+    cd cued
     
 Type ``pwd`` and set the outcome as pythonpath:
 
-    export PYTHONPATH=$PYTHONPATH:"/path/to/CUED"
+    export PYTHONPATH=$PYTHONPATH:"/path/to/cued"
 
 Mandatory files for running the code are ``params.py`` containing the parameters of the calculation and the runscript ``runscript.py``. You can find exemplary parameter files and runscripts in the directory ``tests`` and ``published_calculations``. Now, you can run a test, for example
 
