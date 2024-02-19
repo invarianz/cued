@@ -10,8 +10,6 @@ packages:
     - build-base
     - llvm14-dev
     - python3-dev
-sources:
-    - https://git.sr.ht/~invarianz/cued
 environment:
     LLVM_CONFIG: /usr/lib/llvm14/bin/llvm-config
     PYTHONPATH: /home/build/cued
