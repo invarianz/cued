@@ -15,7 +15,7 @@ from cued.utility.data_containers import (FrequencyContainers, TimeContainers,
 from cued.utility.params_parser import ParamsParser
 from cued.utility.multicore import MpiHelpers
 from cued.utility.dir import rmdir_mkdir_chdir, chdir
-from cued.plotting.latex_output_pdf import write_and_compile_latex_PDF, write_and_compile_screening_latex_PDF
+# from cued.plotting.latex_output_pdf import write_and_compile_latex_PDF, write_and_compile_screening_latex_PDF
 from cued.plotting.read_data import read_dataset
 from cued.kpoint_mesh import hex_mesh, rect_mesh
 from cued.observables import *
@@ -94,8 +94,8 @@ def sbe_solver(
         run_sbe(sys, P, Mpi)
 
     # Wait until all calculations are finished.
-    if P.save_screening or P.save_latex_pdf:
-        write_screening_combinations_mpi(P, params, Mpi)
+#     if P.save_screening or P.save_latex_pdf:
+#         write_screening_combinations_mpi(P, params, Mpi)
 
 def make_subcommunicators(
     Mpi,
@@ -396,21 +396,21 @@ def calculate_solution_at_timestep(
         T.solution_full[:, Nk2_idx, ti, :, :] = T.solution
 
     # store density matrix for Latex pdf
-    if P.save_latex_pdf or P.save_dm_t:
-        store_density_matrix_for_pdf(T, P, Nk2_idx, ti)
+#     if P.save_latex_pdf or P.save_dm_t:
+#         store_density_matrix_for_pdf(T, P, Nk2_idx, ti)
 
 
-def store_density_matrix_for_pdf(
-    T,
-    P,
-    Nk2_idx,
-    ti
-):
-
-    for count, t_pdf_densmat in enumerate(P.t_pdf_densmat):
-        if (t_pdf_densmat > T.t[ti-1] and t_pdf_densmat < T.t[ti]) or t_pdf_densmat == T.t[ti]:
-            T.pdf_densmat[:, Nk2_idx, count, :, :] = T.solution
-            T.t_pdf_densmat[count] = T.t[ti]
+# def store_density_matrix_for_pdf(
+#     T,
+#     P,
+#     Nk2_idx,
+#     ti
+# ):
+# 
+#     for count, t_pdf_densmat in enumerate(P.t_pdf_densmat):
+#         if (t_pdf_densmat > T.t[ti-1] and t_pdf_densmat < T.t[ti]) or t_pdf_densmat == T.t[ti]:
+#             T.pdf_densmat[:, Nk2_idx, count, :, :] = T.solution
+#             T.t_pdf_densmat[count] = T.t[ti]
 
 
 def calculate_currents(
@@ -742,8 +742,8 @@ def mpi_sum_currents(T, P, Mpi):
         T.P_E_dir       = Mpi.sync_and_sum(T.P_E_dir)
         T.P_ortho       = Mpi.sync_and_sum(T.P_ortho)
         T.j_anom_ortho  = Mpi.sync_and_sum(T.j_anom_ortho)
-    if P.save_latex_pdf or P.save_dm_t:
-        T.pdf_densmat   = Mpi.sync_and_sum(T.pdf_densmat)
+#     if P.save_latex_pdf or P.save_dm_t:
+#         T.pdf_densmat   = Mpi.sync_and_sum(T.pdf_densmat)
 
 def update_currents_with_kweight(T, P, bands):
 
@@ -995,14 +995,14 @@ def write_screening_combinations(P, params):
             S[0].screening_filename = screening_foldername + 'E_dir_'
             S[1].screening_filename = screening_foldername + 'ortho_'
             S[2].screening_filename = screening_foldername + 'full_'
-            rmdir_mkdir_chdir(screening_foldername + 'latex_pdf_files')
+#            rmdir_mkdir_chdir(screening_foldername + 'latex_pdf_files')
             if P.save_screening:
                 for s in S:
                     np.savetxt(P.user_filename + s.screening_filename + 'intensity_freq_data.dat',
                                np.hstack((s.ff0[:, np.newaxis], s.screening_output.T)),
                                header=screening_file_header, delimiter=' '*3, fmt="%+.18e")
-            if P.save_latex_pdf:
-                write_and_compile_screening_latex_PDF(S)
+#            if P.save_latex_pdf:
+#                write_and_compile_screening_latex_PDF(S)
             chdir()
 
 
@@ -1131,10 +1131,10 @@ def write_current_emission(T, P, W, sys, Mpi):
                 np.savetxt(f"gabor_trafo_center={(P.gabor_gaussian_center[i] * au_to_fs):.4f}fs_width={(P.gabor_window_width[j] * au_to_fs):.4f}fs_" + P.filename_prefix\
                     + 'frequency_data.dat', freq_output, header=freq_header, delimiter=' '*3, fmt=dat_precision_format)
 
-    if P.save_latex_pdf:
-        if P.parallelize_over_points:
-            print("WARNING: Parallelization over points causes problems when printing the PDF. Usage of other parallelization methods is recommended.")
-        write_and_compile_latex_PDF(T, W, P, sys, Mpi)
+#     if P.save_latex_pdf:
+#         if P.parallelize_over_points:
+#             print("WARNING: Parallelization over points causes problems when printing the PDF. Usage of other parallelization methods is recommended.")
+#         write_and_compile_latex_PDF(T, W, P, sys, Mpi)
 
 
 def write_efield_afield(
