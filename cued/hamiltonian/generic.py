@@ -68,7 +68,7 @@ class TwoBandHamiltonianSystem():
 
         self.Ax_jit = None
         self.Ay_jit = None
-        
+
         self.B_jit = None
 
         self.e_in_path = None   #set when eigensystem_dipole_path is called
@@ -102,7 +102,7 @@ class TwoBandHamiltonianSystem():
                                sp.Add(self.hx, -sp.Mul(sp.I, self.hy))])
             # Analytical norms
             # Equals normc_sq
-            normv_sq = sp.Mul(2, sp.Add(self.e_soc, self.hz), self.e_soc) 
+            normv_sq = sp.Mul(2, sp.Add(self.e_soc, self.hz), self.e_soc)
 
             normv = sp.sqrt(normv_sq)
             normc = sp.sqrt(normv_sq)

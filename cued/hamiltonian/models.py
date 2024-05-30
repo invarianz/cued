@@ -59,8 +59,8 @@ class Graphene(TwoBandHamiltonianSystem):
         hx = t * (1+2*sp.cos(x)*sp.cos(y))
         hy = 2 * t * (sp.cos(x)*sp.sin(y))
         hz = 0
-        
-        super().__init__(ho, hx, hy, hz) 
+
+        super().__init__(ho, hx, hy, hz)
 
 class TwoSiteSemiconductor(TwoBandHamiltonianSystem):
     """
@@ -188,7 +188,7 @@ class BiTeFit(TwoBandHamiltonianSystem):
         R = (r/kasym**2)/(1+(k/kasym)**4) # type: ignore
         ho = C0 + C2*(self.kx**2 + self.ky**2) # type: ignore
         hx = A*self.ky # type: ignore
-        hy = -A*self.kx #type: ignore 
+        hy = -A*self.kx #type: ignore
         hz = 2*R*self.kx*(self.kx**2 - 3*self.ky**2) # type: ignore
 
         super().__init__(ho, hx, hy, hz)

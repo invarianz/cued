@@ -609,7 +609,6 @@ def first_order_taylor(y_mat, y0_mat, t, E_field, A_field, dipole_in_path, e_in_
             # first order of taylor expansion
             y_mat[:, i, j] -= 1j / (1/T2 + 1j*( e_in_path[:, i] - e_in_path[:, j] )) * ( y0_mat[:, i, i] - y0_mat[:, j, j] ) \
                 * E_field * dipole_in_path[:, i, j] #* np.exp(1j * t * ( e_in_path[:, i] - e_in_path[:, j] ) ) \
-                
 
             # first order of taylor expansion
             #y_mat[:, i, j] += dipole_derivative_in_path[:, k, i] * E_field * A_field \
@@ -646,7 +645,6 @@ def initial_condition(
     '''
     num_kpoints = energies.shape[0]
     num_bands = energies.shape[1]
-
 
     distrib_bands = np.zeros([num_kpoints, num_bands], dtype=dtype)
     initial_condition = np.zeros([num_kpoints, num_bands, num_bands],
