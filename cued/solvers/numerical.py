@@ -58,7 +58,7 @@ class rk4Solver():
                 self.dipole_in_path, self.e_in_path, self.y0, self.dk
              )
         k4 = self.rhs_ode(
-                self.t, self.y + k3, self.kpath, 
+                self.t, self.y + k3, self.kpath,
                 self.dipole_in_path, self.e_in_path, self.y0, self.dk
              )
 

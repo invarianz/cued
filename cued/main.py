@@ -19,9 +19,7 @@ from cued.utility.dir import rmdir_mkdir_chdir, chdir
 from cued.plotting.read_data import read_dataset
 from cued.kpoint_mesh import hex_mesh, rect_mesh
 from cued.observables import *
-from cued.rhs_ode import dispatch_rhs_ode_and_solver, rk4Solver
-
-
+from cued.solvers.numerical import dispatch_rhs_ode_and_solver, rk4Solver
 
 def sbe_solver(
     sys,
@@ -362,7 +360,7 @@ def calculate_solution_at_timestep(
     T,
     P,
     bands,
-    Mpi 
+    Mpi
 ):
 
     is_first_Nk2_idx = (Mpi.local_Nk2_idx_list[0] == Nk2_idx)
