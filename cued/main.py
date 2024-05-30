@@ -404,7 +404,7 @@ def calculate_solution_at_timestep(
 #     Nk2_idx,
 #     ti
 # ):
-# 
+#
 #     for count, t_pdf_densmat in enumerate(P.t_pdf_densmat):
 #         if (t_pdf_densmat > T.t[ti-1] and t_pdf_densmat < T.t[ti]) or t_pdf_densmat == T.t[ti]:
 #             T.pdf_densmat[:, Nk2_idx, count, :, :] = T.solution
@@ -586,7 +586,7 @@ def first_order_high_damping(y_mat, y0_mat, t, E_field, e_in_path, dipole_in_pat
         for j in range(n):
             if i!= j:
                 y_mat[:, i, j] -= 1j * T2 * ( y0_mat[:, i, i] - y0_mat[:, j, j] ) \
-                                  * E_field * dipole_in_path[:, i, j] 
+                                  * E_field * dipole_in_path[:, i, j]
 
     return y_mat
 
