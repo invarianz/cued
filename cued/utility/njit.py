@@ -86,7 +86,7 @@ def __to_function_k(
     return njit(lambdify(list(hsymbols), sf, "numpy"))
 
 def evaluate_function_list(
-    function_list: List[Callable], 
+    function_list: List[Callable],
     kx: np.ndarray = np.empty(1),
     ky: np.ndarray = np.empty(1),
     dtype: type = np.cdouble,
@@ -102,7 +102,7 @@ def evaluate_function_list(
     return numpy_arr
 
 def evaluate_function_matrix(
-    function_matrix: List[List[Callable]], 
+    function_matrix: List[List[Callable]],
     kx: np.ndarray = np.empty(1),
     ky: np.ndarray = np.empty(1),
     dtype: type = np.cdouble,

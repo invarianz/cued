@@ -1,7 +1,5 @@
 import numpy as np
 
-from typing import cast
-
 from cued.utility.njit import conditional_njit, evaluate_function_matrix
 
 ########################################
@@ -604,7 +602,7 @@ def make_current_exact_bandstructure(path, P, sys):
     mel_y = evaluate_function_matrix(sys.melyjit, kx=kx_in_path, ky=ky_in_path, dtype=P.type_complex_np)
 
     mel_in_path = P.E_dir[0]*mel_x + P.E_dir[1]*mel_y
-    mel_ortho = P.E_ort[0]*mel_x + P.E_ort[1]*mel_y 
+    mel_ortho = P.E_ort[0]*mel_x + P.E_ort[1]*mel_y
 
     @conditional_njit(P.type_complex_np)
     def current_exact_path(solution, _E_field=0, _A_field=0):
@@ -752,7 +750,7 @@ def make_polarization_inter_bandstructure_velocity(path, P, sys):
     dipole00y = sys.dipole_yfjit[0][0]
     dipole01y = sys.dipole_yfjit[0][1]
     dipole10y = sys.dipole_yfjit[1][0]
-    dipole11y = sys.dipole_yfjit[1][1]      
+    dipole11y = sys.dipole_yfjit[1][1]
 
     kx_in_path_before_shift = path[:, 0]
     ky_in_path_before_shift = path[:, 1]

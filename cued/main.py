@@ -14,11 +14,15 @@ from cued.utility.data_containers import (FrequencyContainers, TimeContainers,
                                           ScreeningContainers, SystemContainers)
 from cued.utility.params_parser import ParamsParser
 from cued.utility.multicore import MpiHelpers
-from cued.utility.dir import rmdir_mkdir_chdir, chdir
-# from cued.plotting.latex_output_pdf import write_and_compile_latex_PDF, write_and_compile_screening_latex_PDF
+from cued.utility.dir import chdir
+
+
 from cued.plotting.read_data import read_dataset
 from cued.kpoint_mesh import hex_mesh, rect_mesh
-from cued.observables import *
+from cued.observables import (make_polarization_path,
+                              make_current_path,
+                              make_current_exact_path_velocity,
+                              make_current_exact_path_length)
 from cued.solvers.numerical import dispatch_rhs_ode_and_solver, rk4Solver
 
 def sbe_solver(
