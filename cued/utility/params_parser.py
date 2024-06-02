@@ -178,7 +178,7 @@ class ParamsParser():
         # Time points for printing density matrix
         self.t_pdf_densmat = np.array([-100, 0, 50, 100]) * fs_to_au
         if hasattr(UP, 't_pdf_densmat'):
-            self.t_pdf_densmat = np.array(UP.t_pdf_densmat) * fs_to_au 
+            self.t_pdf_densmat = np.array(UP.t_pdf_densmat) * fs_to_au
 
         self.user_out = True # Command line progress output
         if 'user_out' in UP:
@@ -200,11 +200,13 @@ class ParamsParser():
         if 'save_fields' in UP:
             self.save_fields = UP['save_fields']
 
-        self.split_current = False # Save j^intra, j^anom, dP^inter/dt
+        # Save j^intra, j^anom, dP^inter/dt
+        self.split_current = False
         if 'split_current' in UP:
             self.split_current = UP['split_current']
 
-        self.save_screening = False # Write screening files even with save_latex_pdf=False
+        # Write screening files even with save_latex_pdf=False
+        self.save_screening = False
         if 'save_screening' in UP:
             self.save_screening = UP['save_screening']
 
@@ -220,15 +222,18 @@ class ParamsParser():
         if 'solver' in UP:
             self.solver = UP['solver']
 
-        self.epsilon = 2e-5 # Step size for num. derivatives
+        # Step size for num. derivatives
+        self.epsilon = 2e-5
         if 'epsilon' in UP:
             self.epsilon = UP['epsilon']
 
-        self.gidx = 1 # Index of real wave function entry (fixes gauge)
+        # Index of real wave function entry (fixes gauge)
+        self.gidx = 1
         if 'gidx' in UP:
             self.gidx = UP['gidx']
 
-        self.save_anom = False                            # Calculate anomalous current
+        # Calculate anomalous current
+        self.save_anom = False
         if 'save_anom' in UP:
             self.save_anom = UP['save_anom']
 
@@ -238,13 +243,16 @@ class ParamsParser():
 
 
         if self.dm_dynamics_method in ('sbe', 'semiclassics'):
-            self.solver_method = 'bdf'                        # 'adams' non-stiff, 'bdf' stiff, 'rk4' Runge-Kutta 4th order
+            # 'adams' non-stiff, 'bdf' stiff, 'rk4' Runge-Kutta 4th order
+            self.solver_method = 'bdf'
             if 'solver_method' in UP:
                 self.solver_method = UP['solver_method']
 
-        self.dk_order = 8                                 # Accuracy order of density-matrix k-deriv.
+        # Accuracy order of density-matrix k-deriv.
+        self.dk_order = 8
         if 'dk_order' in UP:
-            self.dk_order = UP['dk_order']                   # with length gauge (avail: 2,4,6,8)
+            # with length gauge (avail: 2,4,6,8)
+            self.dk_order = UP['dk_order']
             orders = [2, 4, 6, 8]
             if self.dk_order not in orders:
                 raise SystemExit("dk_order is one of {:s}".format(str(orders)))
@@ -259,7 +267,7 @@ class ParamsParser():
             if 'first_order' in UP:
                 self.first_order = UP['first_order']
 
-            self.second_order = False 
+            self.second_order = False
             if 'second_order' in UP:
                 self.second_order = UP['second_order']
 

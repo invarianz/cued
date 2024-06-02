@@ -1,6 +1,6 @@
 import numpy as np
 
-from cued.main import inital_condition
+from cued.main import initial_condition
 from cued.utility.njit import conditional_njit
 
 class deltaPulseSolver():
@@ -12,13 +12,7 @@ class deltaPulseSolver():
     matrix is shifted by A_0/2
     """
     def __init__(
-        self,
-        A0: np.double,
-        y0
+        self
     ):
 
-        y0 = initial_condition(energies,
-                               e_fermi,
-                               temperature,
-                               dtype
-            )
+        pass
