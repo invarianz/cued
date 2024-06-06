@@ -1,4 +1,5 @@
-from numpy import exp, pi, sin
+from numpy import exp, pi, sin, sqrt
+from cued.utility.constants import fs_to_au, MVpcm_to_au
 from cued.utility.njit import conditional_njit
 
 def make_electric_field(P):
@@ -20,5 +21,19 @@ def make_electric_field(P):
         # return E0*np.sin(2.0*np.pi*w*t)
         # Chirped Gaussian pulse
         return E0*exp(-t**2/sigma**2) * sin(2.0*pi*f*t*(1 + chirp*t) + phase)
+
+    return electric_field
+
+def make_delta(A0_si, sigma_si, type_real_np):
+    A0_au = fs_to_au * MVpcm_to_au * A0_si
+    sigma_au = fs_to_au * sigma_si
+
+    @conditional_njit(type_real_np)
+    def electric_field(t):
+        '''
+        Returns the instantaneous driving pulse field
+        Minus sign comes from the charge (A_0/q)
+        '''
+        return (A0_au/(sqrt(2*pi)*sigma_au))*exp(-t**2/(2*sigma_au**2))
 
     return electric_field
