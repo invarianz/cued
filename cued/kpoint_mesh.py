@@ -2,6 +2,39 @@ import numpy as np
 
 from typing import cast
 
+def line(P):
+    '''
+    Create a single line
+    '''
+    E_dir = P.E_dir
+    Nk_E_dir_integer = P.Nk1
+    Nk_E_dir_real    = P.type_real_np(Nk_E_dir_integer)
+
+    length_BZ_E_dir = P.type_real_np(P.length_BZ_E_dir)
+    pos_ortho = P.type_real_np(P.pos_ortho)
+
+    alpha_array = np.linspace(-0.5 + (1/(2*Nk_E_dir_real)),
+                              +0.5 - (1/(2*Nk_E_dir_real)), num=Nk_E_dir_integer,
+                              dtype=P.type_real_np)
+
+    vec_k_E_dir = length_BZ_E_dir*E_dir
+    vec_k_ortho = pos_ortho*np.array([E_dir[1], -E_dir[0]])
+
+    paths = []
+
+    path = []
+    for alpha in alpha_array:
+        kpoint = alpha*vec_k_E_dir + vec_k_ortho
+        path.append(kpoint)
+
+    paths.append(path)
+
+    dk = length_BZ_E_dir/Nk_E_dir_real
+    kweight = length_BZ_E_dir/Nk_E_dir_real * two_pi_factor(P)
+
+    return dk, kweight, np.array(paths)
+
+
 def rect_mesh(P):
     '''
     Create a rectangular mesh
@@ -18,15 +51,16 @@ def rect_mesh(P):
     length_BZ_ortho = P.type_real_np(P.length_BZ_ortho)
 
     alpha_array = np.linspace(-0.5 + (1/(2*Nk_E_dir)),
-                               0.5 - (1/(2*Nk_E_dir)), num=Nk_E_dir_integer, dtype=P.type_real_np)
+                              +0.5 - (1/(2*Nk_E_dir)), num=Nk_E_dir_integer,
+                              dtype=P.type_real_np)
     beta_array  = np.linspace(-0.5 + (1/(2*Nk_ortho)),
-                               0.5 - (1/(2*Nk_ortho)), num=Nk_ortho_integer, dtype=P.type_real_np)
+                              +0.5 - (1/(2*Nk_ortho)), num=Nk_ortho_integer,
+                              dtype=P.type_real_np)
 
     vec_k_E_dir = length_BZ_E_dir*E_dir
     vec_k_ortho = length_BZ_ortho*np.array([E_dir[1], -E_dir[0]])
 
-    # Containers for the mesh, and BZ directional paths
-    mesh = []
+    # BZ directional paths
     paths = []
 
     # Create the kpoint mesh and the paths
@@ -38,7 +72,6 @@ def rect_mesh(P):
             # Create a k-point
             kpoint = alpha*vec_k_E_dir + beta*vec_k_ortho
 
-            mesh.append(kpoint)
             path.append(kpoint)
 
         # Append the a1'th path to the paths array
@@ -50,7 +83,7 @@ def rect_mesh(P):
     else:
         kweight = length_BZ_E_dir/Nk_E_dir * length_BZ_ortho/Nk_ortho * two_pi_factor(P)
 
-    return dk, kweight, np.array(paths), np.array(mesh)
+    return dk, kweight, np.array(paths)
 
 def hex_mesh(P):
     '''
@@ -93,7 +126,6 @@ def hex_mesh(P):
         return p
 
     # Containers for the mesh, and BZ directional paths
-    mesh = []
     paths = []
     dk = None # Will be set later
 
@@ -118,14 +150,12 @@ def hex_mesh(P):
                 kpoint = a1*b1 + a2*b_a2
                 # If current point is in BZ, append it to the mesh and path_M
                 if is_in_hex(kpoint):
-                    mesh.append(kpoint)
                     path_M.append(kpoint)
                 # If current point is NOT in BZ, reflect it along
                 # the appropriate axis to get it in the BZ, then append.
                 else:
                     while not is_in_hex(kpoint):
                         kpoint = reflect_point(kpoint)
-                    mesh.append(kpoint)
                     path_M.append(kpoint)
             # Append the a1'th path to the paths array
             paths.append(path_M)
@@ -149,20 +179,17 @@ def hex_mesh(P):
             for a1 in alpha1:
                 kpoint = a1*b_a1 + a2*b_a2
                 if is_in_hex(kpoint):
-                    mesh.append(kpoint)
                     path_K.append(kpoint)
                 else:
                     while not is_in_hex(kpoint):
                         kpoint = reflect_point(kpoint)
                     # kpoint -= (2*np.pi/a) * np.array([1, 1/np.sqrt(3)])
-                    mesh.append(kpoint)
                     path_K.append(kpoint)
             paths.append(path_K)
         dk = np.linalg.norm(1.5*b_a1)/P.Nk1
 
     dk = cast(float, dk)
-    return dk, (3*np.sqrt(3)/2)*(4*np.pi/(P.a*3))**2/P.Nk*two_pi_factor(P), np.array(paths), np.array(mesh)
-
+    return dk, (3*np.sqrt(3)/2)*(4*np.pi/(P.a*3))**2/P.Nk*two_pi_factor(P), np.array(paths)
 
 def two_pi_factor(P):
     exponent = None # Set later
