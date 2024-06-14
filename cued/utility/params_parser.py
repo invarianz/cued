@@ -169,8 +169,16 @@ class ParamsParser():
             self.angle_inc_E_field = UP['angle_inc_E_field']
             self.length_BZ_ortho = UP['length_BZ_ortho']     # BZ in au
             self.length_BZ_E_dir = UP['length_BZ_E_dir']     # BZ in au
+        elif self.BZ_type == 'line':
+            self.align = None
+            self.angle_inc_E_field = UP['angle_inc_E_field']
+            self.pos_ortho = UP['pos_ortho']    # Orthogonal line offset
+            self.length_BZ_E_dir = UP['length_BZ_E_dir']
+            if self.Nk2 != 1:
+                raise SystemExit("Only Nk2=1 allowed for line calculations")
         else:
-            raise SystemExit("BZ_type needs to be either hexagon or rectangle.")
+            raise SystemExit("BZ_type needs to be either line, hexagon "
+                             "or rectangle.")
 
     def __optional(self, UP):
         '''Optional parameters or default values'''

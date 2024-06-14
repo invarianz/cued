@@ -18,7 +18,7 @@ from cued.utility.dir import chdir
 
 
 from cued.plotting.read_data import read_dataset
-from cued.kpoint_mesh import hex_mesh, rect_mesh
+from cued.kpoint_mesh import hex_mesh, line_mesh, rect_mesh
 from cued.observables import (make_polarization_path,
                               make_current_path,
                               make_current_exact_path_velocity,
@@ -190,13 +190,18 @@ def run_sbe(
             print('Solving SBE for Path', Nk2_idx+1)
 
         # Evaluate all system properties along the path
-        H.energies = sys.evaluate_energy(kx=path[:, 0], ky=path[:, 1], dtype=P.type_real_np)
-        H.Ax, H.Ay = sys.evaluate_dipole(kx=path[:, 0], ky=path[:, 1], dtype=P.type_complex_np)
+        H.energies = sys.evaluate_energy(kx=path[:, 0], ky=path[:, 1],
+                                         dtype=P.type_real_np)
+        H.Ax, H.Ay = sys.evaluate_dipole(kx=path[:, 0], ky=path[:, 1],
+                                         dtype=P.type_complex_np)
 
         if P.dm_dynamics_method == 'semiclassics':
-            H.A_E_dir = np.zeros([P.Nk1, sys.bands, sys.bands], dtype=P.type_complex_np)
-            H.A_ortho = np.zeros([P.Nk1, sys.bands, sys.bands], dtype=P.type_complex_np)
-            H.Bcurv = sys.evaluate_curvature(kx=path[:, 0], ky=path[:, 1], dtype=P.type_complex_np)
+            H.A_E_dir = np.zeros([P.Nk1, sys.bands, sys.bands],
+                                 dtype=P.type_complex_np)
+            H.A_ortho = np.zeros([P.Nk1, sys.bands, sys.bands],
+                                 dtype=P.type_complex_np)
+            H.Bcurv = sys.evaluate_curvature(kx=path[:, 0], ky=path[:, 1],
+                                             dtype=P.type_complex_np)
         else:
             H.A_E_dir = H.Ax * P.E_dir[0] + H.Ay * P.E_dir[1]
             H.A_ortho = H.Ax * P.E_ort[0] + H.Ay * P.E_ort[1]
@@ -236,7 +241,8 @@ def run_sbe(
             if (ti % (P.Nt//20) == 0 and P.user_out):
                 print('{:5.2f}%'.format((ti/P.Nt)*100))
 
-            calculate_solution_at_timestep(solver, Nk2_idx, ti, T, P, sys.bands, Mpi)
+            calculate_solution_at_timestep(solver, Nk2_idx, ti, T, P, sys.bands,
+                                           Mpi)
 
             # Calculate the currents at the timestep ti
             calculate_currents(Nk2_idx, ti, current_exact_path,
@@ -308,12 +314,16 @@ def make_BZ(
                                 np.sin(np.radians(-30))],
                                 dtype=P.type_real_np)
         P.dk, P.kweight, P.paths = hex_mesh(P)
-
     elif P.BZ_type == 'rectangle':
         P.E_dir = np.array([np.cos(np.radians(P.angle_inc_E_field)),
                             np.sin(np.radians(P.angle_inc_E_field))],
                             dtype=P.type_real_np)
         P.dk, P.kweight, P.paths = rect_mesh(P)
+    elif P.BZ_type == 'line':
+        P.E_dir = np.array([np.cos(np.radians(P.angle_inc_E_field)),
+                            np.sin(np.radians(P.angle_inc_E_field))],
+                            dtype=P.type_real_np)
+        P.dk, P.kweight, P.paths = line_mesh(P)
 
     P.E_ort = np.array([P.E_dir[1], -P.E_dir[0]])
 
@@ -498,15 +508,15 @@ def y0deriv(y, dk, Nk_path, n, dk_order, type_complex_np):
                 right4 = 0
 
             if dk_order == 2:
-                diffy0[k, i, i]   += ( y[right, i, i]/2   - y[left, i, i]/2  ) / dk
+                diffy0[k, i, i] += (y[right, i, i]/2 - y[left, i, i]/2)/dk
             elif dk_order == 4:
-                diffy0[k, i, i]   += (- y[right2, i, i]/12   + 2/3*y[right, i, i]   - 2/3*y[left, i, i]   + y[left2, i, i]/12 ) / dk
+                diffy0[k, i, i] += (-y[right2, i, i]/12 + 2/3*y[right, i, i] - 2/3*y[left, i, i] + y[left2, i, i]/12)/dk
             elif dk_order == 6:
-                diffy0[k, i, i]   += (  y[right3, i, i]/60   - 3/20*y[right2, i, i]   + 3/4*y[right, i, i] \
-                    - y[left3, i, i]/60    + 3/20*y[left2, i, i]    - 3/4*y[left, i, i] ) / dk
+                diffy0[k, i, i] += (y[right3, i, i]/60 - 3/20*y[right2, i, i] + 3/4*y[right, i, i] \
+                                    -y[left3, i, i]/60 + 3/20*y[left2, i, i] - 3/4*y[left, i, i] )/dk
             elif dk_order == 8:
-                diffy0[k, i, i]   += (- y[right4, i, i]/280   + 4/105*y[right3, i, i]   - 1/5*y[right2, i, i]   + 4/5*y[right, i, i] \
-                    + y[left4, i, i] /280   - 4/105*y[left3, i, i]    + 1/5*y[left2, i, i]    - 4/5*y[left, i, i] ) / dk
+                diffy0[k, i, i] += (-y[right4, i, i]/280 + 4/105*y[right3, i, i] - 1/5*y[right2, i, i] + 4/5*y[right, i, i] \
+                                    + y[left4, i, i]/280 - 4/105*y[left3, i, i] + 1/5*y[left2, i, i] - 4/5*y[left, i, i])/dk
 
 
     return diffy0
@@ -538,13 +548,18 @@ def von_neumann_series(
     path_after_shift[:, 0] = path[:, 0] + A_field*P.E_dir[0]
     path_after_shift[:, 1] = path[:, 1] + A_field*P.E_dir[1]
 
-    H.energies = sys.evaluate_energy(kx=path_after_shift[:, 0], ky=path_after_shift[:, 1], dtype=P.type_real_np)
-    H.Ax, H.Ay = sys.evaluate_dipole(kx=path_after_shift[:, 0], ky=path_after_shift[:, 1], dtype=P.type_complex_np)
+    H.energies = sys.evaluate_energy(kx=path_after_shift[:, 0],
+                                     ky=path_after_shift[:, 1],
+                                     dtype=P.type_real_np)
+    H.Ax, H.Ay = sys.evaluate_dipole(kx=path_after_shift[:, 0],
+                                     ky=path_after_shift[:, 1],
+                                     dtype=P.type_complex_np)
     H.A_E_dir = H.Ax * P.E_dir[0] + H.Ay * P.E_dir[1]
 
     if P.gauge == 'length' :
         if ti == 0:
-            P.diffy0 = y0deriv(y0_mat, P.dk, P.Nk1, sys.bands, P.dk_order, P.type_complex_np)
+            P.diffy0 = y0deriv(y0_mat, P.dk, P.Nk1, sys.bands, P.dk_order,
+                               P.type_complex_np)
 
     if P.first_order:
         if P.high_damping:
@@ -569,7 +584,8 @@ def von_neumann_series(
 
 
 @njit
-def first_order(y_mat, time_integral, y0_mat, t, E_field, A_field, e_in_path, dipole_in_path, T2, dt, n, gauge, diffy0):
+def first_order(y_mat, time_integral, y0_mat, t, E_field, A_field, e_in_path,
+                dipole_in_path, T2, dt, n, gauge, diffy0):
 
     if gauge == 'length':
         for i in range(n):

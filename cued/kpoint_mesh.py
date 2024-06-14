@@ -2,7 +2,7 @@ import numpy as np
 
 from typing import cast
 
-def line(P):
+def line_mesh(P):
     '''
     Create a single line
     '''
