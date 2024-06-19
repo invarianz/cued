@@ -292,7 +292,8 @@ def run_sbe(
     if P.save_full:
         # write_full_density_mpi(T, P, sys, Mpi)
         S_name = P.filename_prefix + 'dens'
-        np.savez(S_name, t=T.t, solution_full=T.solution_full, paths=P.paths)
+        np.savez(S_name, t=T.t, solution_full=T.solution_full, paths=P.paths,
+                 A_field=T.A_field)
         J_name = P.filename_prefix + 'j_k'
         np.savez(J_name, t=T.t, j_k_E_dir=T.j_k_E_dir, j_k_ortho=T.j_k_ortho)
 
