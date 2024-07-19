@@ -45,7 +45,6 @@ def parse_cued_aliases():
     for line in alias_file:
         if not line.startswith('%'):
             aliases += line.strip()
-    
     return aliases
 
 def init_matplotlib_config():
@@ -73,4 +72,4 @@ def init_matplotlib_config():
            borderaxespad=0.05)
     # PGF
     mpl.rc('pgf', texsystem='lualatex', preamble=packages + aliases)
-    mpl.use('Agg')
+    mpl.use('GTK4Agg')
